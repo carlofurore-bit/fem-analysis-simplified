@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "femas"
+version = "0.1.0"
+description = "FEM Analysis Simplified — desktop tool for linear static + fatigue on CAD parts"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Utente" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "meshio>=5.3,<6",
+    "PySide6>=6.6",
+    "pyvista>=0.43",
+    "pyvistaqt>=0.11,<0.12",
+    "gmsh>=4.12,<4.14",
+    "cadquery-ocp>=7.7",
+    "PyYAML>=6.0",
+    "numba>=0.59",   # JIT for SIMP assembler hot loops
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-qt>=4.4",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+femas = "femas.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
