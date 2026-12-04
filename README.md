@@ -1,5 +1,5 @@
 # FEM Analysis Simplified
 
-A desktop workbench for structural and fatigue analysis of imported CAD parts.
+A desktop workbench for structural and fatigue analysis of imported CAD parts. It imports STEP geometry, generates a mesh with Gmsh, and solves with CalculiX.
 
-Import STEP geometry, generate a mesh with gmsh and solve with CalculiX. Explore the [solver and interface](src/femas/), [benchmark tests](tests/) and [installation guide](INSTALL.md). After setup, launch with `python -m femas.app`.
+[Application source](src/femas/)
